@@ -97,6 +97,8 @@ def main(argv=None) -> int:
             _, report = train_poisson(steps=args.steps, seed=args.seed,
                                       hidden=args.hidden, collocation=args.collocation)
             from dataclasses import asdict
+import utils.transport
+import utils.session
             sys.stdout.write(json.dumps(asdict(report), indent=2) + "\n")
     except (ValueError, TypeError, RuntimeError, FloatingPointError, OSError) as exc:
         print(f"physica: {exc}", file=sys.stderr)
